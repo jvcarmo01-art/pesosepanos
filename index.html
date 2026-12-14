@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pesos e Panos</title>
+<link rel="artifact-thumbnail" href="thumb.png">
+<meta name="claude:search" content="Portfólio online de artesanato feito à mão em tecido e juta, com galeria de fotos organizada por categoria: botas de Natal, buquês de tulipas de tecido, flores de tecido, sachês, almofadas e decoração. Dá para filtrar por categoria e abrir cada foto em tamanho grande. Visual de vitrine de ateliê, também conhecido como catálogo ou galeria de peças artesanais.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Caveat:wght@700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Visual: ateliê. Fundo de linho, faixa de juta, costura pontilhada, fotos como cartões com fita. */
+:root{
+  --bg:#efe5d3; --surface:#fffaf0; --ink:#3b2a22; --muted:#7a6656; --line:#d6c6ac;
+  --accent:#9c2f3f; --accent-ink:#fff8ee; --leaf:#3f6b4f; --juta:#c9a56a; --tape:rgba(214,170,90,.55);
+  --display:'Fraunces',Georgia,serif; --hand:'Caveat','Segoe Script',cursive; --body:'Figtree',system-ui,sans-serif;
+  --linho:repeating-linear-gradient(0deg,rgba(120,90,50,.045) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(120,90,50,.045) 0 1px,transparent 1px 3px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#1e1814;--surface:#2b231d;--ink:#f3e9d8;--muted:#b9a58e;--line:#43372d;--accent:#e58a90;--accent-ink:#2a1013;--leaf:#8fc3a0;--juta:#8a6e44;--tape:rgba(190,150,80,.5);--linho:repeating-linear-gradient(0deg,rgba(255,230,190,.03) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(255,230,190,.03) 0 1px,transparent 1px 3px);color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#1e1814;--surface:#2b231d;--ink:#f3e9d8;--muted:#b9a58e;--line:#43372d;--accent:#e58a90;--accent-ink:#2a1013;--leaf:#8fc3a0;--juta:#8a6e44;--tape:rgba(190,150,80,.5);--linho:repeating-linear-gradient(0deg,rgba(255,230,190,.03) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(255,230,190,.03) 0 1px,transparent 1px 3px);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);background-image:var(--linho);color:var(--ink);font:400 16px/1.55 var(--body)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+/* faixa de juta com costura */
+.faixa{height:14px;background:var(--juta);background-image:repeating-linear-gradient(45deg,rgba(0,0,0,.12) 0 2px,transparent 2px 5px),repeating-linear-gradient(-45deg,rgba(255,255,255,.14) 0 2px,transparent 2px 5px);border-bottom:2px dashed var(--surface);box-shadow:0 2px 0 rgba(0,0,0,.08)}
+header{padding:44px 0 36px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center}
+.hand{font:700 1.7rem/1 var(--hand);color:var(--accent);margin:0 0 6px;transform:rotate(-2deg);display:inline-block}
+h1{font:600 clamp(2.2rem,5.2vw,3.9rem)/1.04 var(--display);margin:0 0 16px;letter-spacing:-.01em;text-wrap:balance}
+.lead{max-width:50ch;margin:0;color:var(--muted);font-size:1.1rem;text-wrap:pretty}
+.meta{margin:22px 0 0;display:flex;gap:10px;flex-wrap:wrap}
+.meta span{background:var(--surface);border:2px dashed var(--line);border-radius:999px;padding:6px 14px;color:var(--muted);font-size:.92rem}
+.meta b{color:var(--ink);font-variant-numeric:tabular-nums}
+.topo-links{margin:16px 0 0}
+.topo-links a{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:600;padding:10px 18px;border-radius:8px}
+.topo-links a:hover{filter:brightness(1.08)}
+.colagem{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:10px 6px}
+.colagem figure{margin:0;background:var(--surface);padding:8px 8px 8px;border-radius:4px;box-shadow:0 8px 20px rgba(60,35,15,.22);position:relative}
+.colagem figure::before{content:"";position:absolute;top:-10px;left:50%;width:70px;height:20px;margin-left:-35px;background:var(--tape);transform:rotate(-3deg);border-left:2px dotted rgba(255,255,255,.4);border-right:2px dotted rgba(255,255,255,.4)}
+.colagem img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:2px}
+.colagem figure:nth-child(1){transform:rotate(-3deg)}
+.colagem figure:nth-child(2){transform:rotate(2.5deg) translateY(18px)}
+.colagem figure:nth-child(3){transform:rotate(2deg)}
+.colagem figure:nth-child(4){transform:rotate(-2.5deg) translateY(18px)}
+nav.filters{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-top:2px dashed var(--line);border-bottom:2px dashed var(--line)}
+nav .row{display:flex;gap:10px;overflow-x:auto;padding:12px 20px;scrollbar-width:none;max-width:1200px;margin:0 auto}
+nav .row::-webkit-scrollbar{display:none}
+.chip{flex:none;font:600 .93rem var(--body);color:var(--ink);background:var(--surface);border:2px dashed var(--juta);border-radius:8px;padding:7px 15px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.chip span{color:var(--muted);font-variant-numeric:tabular-nums;font-size:.84rem}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);border-style:solid;color:var(--accent-ink)}
+.chip[aria-pressed="true"] span{color:inherit;opacity:.85}
+:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+section{padding:46px 0 6px}
+section>.wrap>h2{font:600 1.9rem/1.1 var(--display);margin:0;display:flex;align-items:center;gap:14px}
+section>.wrap>h2::after{content:"";flex:1;border-top:3px dashed var(--line)}
+section>.wrap>p{margin:4px 0 22px;font:700 1.35rem/1.2 var(--hand);color:var(--leaf)}
+.grid{columns:4 230px;column-gap:16px}
+.card{break-inside:avoid;margin:0 0 16px;display:block;width:100%;padding:7px;border:0;background:var(--surface);border-radius:3px;box-shadow:0 3px 10px rgba(60,35,15,.16);cursor:zoom-in;transition:transform .25s ease,box-shadow .25s ease}
+.card img{display:block;width:100%;height:auto;border-radius:1px}
+.card:hover{transform:rotate(-1deg) translateY(-3px);box-shadow:0 10px 22px rgba(60,35,15,.26)}
+footer{margin-top:56px;padding:0 0 56px}
+footer .wrap{padding-top:32px;border-top:3px dashed var(--line)}
+footer h2{font:600 1.6rem var(--display);color:var(--ink);margin:0 0 6px}
+footer p{margin:0 0 14px;color:var(--muted)}
+.contact{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:600;padding:11px 20px;border-radius:8px}
+.btn.alt{background:transparent;color:var(--ink);border:2px dashed var(--juta)}
+.fone{align-self:center;color:var(--muted);font-variant-numeric:tabular-nums}
+.btn:hover{filter:brightness(1.08)}
+[hidden]{display:none!important}
+#lb{position:fixed;inset:0;background:rgba(18,12,8,.97);z-index:20;display:none;align-items:center;justify-content:center;padding:56px 64px}
+#lb.open{display:flex}
+#lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:4px}
+#lb button{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:999px;width:46px;height:46px;font-size:22px;cursor:pointer}
+#lb button:hover{background:rgba(255,255,255,.25)}
+#lb .x{top:12px;right:12px}#lb .p{left:10px;top:50%;margin-top:-23px}#lb .n{right:10px;top:50%;margin-top:-23px}
+#lb .cap{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#e3d6c2;font-size:.9rem;font-variant-numeric:tabular-nums}
+@media (max-width:820px){.hero{grid-template-columns:1fr;gap:34px}.colagem{max-width:480px}}
+@media (max-width:600px){#lb{padding:56px 8px}#lb .p,#lb .n{top:auto;bottom:8px;margin:0}.grid{column-gap:10px}.card{margin-bottom:10px}header{padding-top:30px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+</style>
+</head>
+<body>
+<div class="faixa" aria-hidden="true"></div>
+<header><div class="wrap hero">
+  <div>
+    <p class="hand">feito com carinho, ponto a ponto</p>
+    <h1 id="titulo">Artesanato feito à mão</h1>
+    <p class="lead">Peças em tecido e juta, costuradas uma a uma: botas de Natal, buquês de tulipas, flores de tecido, sachês e decoração para a casa.</p>
+    <p class="meta" id="meta"><span><b id="total">0</b> peças</span><span><b id="ncat">0</b> categorias</span></p>
+    <p class="topo-links" id="topo-links" hidden></p>
+  </div>
+  <div class="colagem" aria-hidden="true">
+    <figure><img src="img/027.jpg" alt=""></figure>
+    <figure><img src="img/068.jpg" alt=""></figure>
+    <figure><img src="img/001.jpg" alt=""></figure>
+    <figure><img src="img/015.jpg" alt=""></figure>
+  </div>
+</div></header>
+
+<nav class="filters" aria-label="Categorias"><div class="row" id="chips"></div></nav>
+<main id="main"></main>
+
+<footer id="contato" hidden><div class="wrap">
+  <h2>Encomendas e contato</h2>
+  <p id="contato-txt">Gostou de alguma peça? Fale comigo para encomendar ou combinar cores e tamanhos.</p>
+  <div class="contact" id="contato-btns"></div>
+</div></footer>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+  <button class="x" aria-label="Fechar">✕</button>
+  <button class="p" aria-label="Foto anterior">‹</button>
+  <img alt="">
+  <button class="n" aria-label="Próxima foto">›</button>
+  <div class="cap"></div>
+</div>
+
+<script>
+/* Para personalizar: preencha estes campos (deixe "" para esconder). */
+const PERFIL = { nome:"Pesos e Panos", dona:"Angela", whatsapp:"(55) 99999-7779", instagram:"pesosepanos", cidade:"" };
+
+const CATS = {"natal": {"nome": "Natal", "desc": "Botas, Papai Noel e sachês natalinos", "itens": [["001", 560, 747], ["006", 560, 747], ["011", 560, 747], ["014", 560, 747], ["020", 560, 747], ["022", 560, 747], ["024", 560, 747], ["026", 560, 747], ["031", 560, 747], ["035", 560, 747], ["036", 560, 747], ["037", 560, 747], ["040", 560, 747], ["046", 560, 747], ["051", 560, 747], ["055", 560, 747], ["056", 560, 747], ["057", 560, 747], ["058", 560, 747], ["059", 560, 747], ["066", 560, 747], ["069", 428, 760], ["071", 560, 747], ["075", 560, 747], ["076", 560, 747], ["082", 560, 747], ["085", 560, 747], ["087", 560, 747], ["089", 560, 747], ["090", 560, 747], ["093", 560, 747], ["096", 560, 747], ["098", 560, 747], ["105", 560, 747], ["106", 560, 747], ["108", 560, 747], ["114", 560, 747], ["116", 560, 747], ["118", 560, 747], ["119", 560, 747], ["123", 560, 747]]}, "tulipas": {"nome": "Buquês de tulipas", "desc": "Tulipas de tecido em vasinhos de juta", "itens": [["003", 560, 747], ["005", 560, 560], ["008", 560, 560], ["009", 560, 747], ["017", 560, 747], ["023", 560, 560], ["025", 560, 560], ["027", 560, 560], ["029", 560, 560], ["038", 560, 560], ["047", 560, 560], ["048", 560, 560], ["062", 560, 560], ["081", 560, 560], ["086", 560, 560], ["088", 560, 560], ["094", 560, 747], ["102", 560, 560], ["104", 560, 560], ["113", 560, 560], ["120", 560, 747], ["124", 560, 747]]}, "flores": {"nome": "Flores de tecido", "desc": "Arranjos e flores em tecido e feltro", "itens": [["004", 560, 560], ["010", 560, 560], ["016", 560, 747], ["019", 560, 560], ["030", 560, 560], ["042", 560, 560], ["053", 560, 560], ["063", 560, 560], ["065", 560, 560], ["067", 560, 560], ["068", 560, 560], ["070", 560, 560], ["073", 560, 560], ["079", 560, 747], ["080", 560, 560], ["091", 560, 560], ["107", 560, 747], ["109", 560, 560], ["112", 560, 560], ["115", 560, 747], ["117", 560, 560], ["121", 560, 747], ["125", 560, 747]]}, "saches": {"nome": "Sachês e pesos de porta", "desc": "Peças com alça e acabamento em flor", "itens": [["012", 560, 747], ["028", 560, 747], ["034", 560, 747], ["039", 560, 747], ["060", 560, 747], ["072", 560, 747], ["077", 560, 747], ["078", 560, 747], ["099", 560, 747], ["111", 560, 747]]}, "almofadas": {"nome": "Almofadas e caixas", "desc": "Juta, linho e flores aplicadas", "itens": [["018", 560, 420], ["041", 560, 560], ["044", 560, 747], ["049", 560, 560], ["061", 560, 747], ["101", 560, 560]]}, "decor": {"nome": "Coelhos e decoração", "desc": "Coelhos, abóboras, morangos e guirlanda", "itens": [["015", 560, 747], ["021", 560, 420], ["043", 560, 747], ["083", 560, 747], ["084", 560, 420], ["095", 560, 567]]}};
+
+const $ = (s,r=document)=>r.querySelector(s);
+const keys = Object.keys(CATS);
+const total = keys.reduce((a,k)=>a+CATS[k].itens.length,0);
+$('#total').textContent = total; $('#ncat').textContent = keys.length;
+
+if (PERFIL.nome){ $('#titulo').textContent = PERFIL.nome; document.title = PERFIL.nome+' · Artesanato'; $('#titulo').innerHTML = PERFIL.nome+'<br><small style="font-size:.45em;font-weight:500;color:var(--muted)">artesanato feito à mão por '+PERFIL.dona+'</small>'; }
+
+/* filtros */
+const chips = $('#chips');
+function chip(id,label,n){
+  const b=document.createElement('button'); b.className='chip'; b.type='button'; b.dataset.id=id;
+  b.setAttribute('aria-pressed','false'); b.innerHTML=label+' <span>'+n+'</span>';
+  b.onclick=()=>setFiltro(id); chips.appendChild(b);
+}
+chip('todas','Tudo',total);
+keys.forEach(k=>chip(k,CATS[k].nome,CATS[k].itens.length));
+
+/* galeria */
+const main=$('#main');
+keys.forEach(k=>{
+  const c=CATS[k], s=document.createElement('section'); s.id=k; s.dataset.cat=k;
+  s.innerHTML='<div class="wrap"><h2>'+c.nome+'</h2><p>'+c.desc+'</p><div class="grid"></div></div>';
+  const g=$('.grid',s);
+  c.itens.forEach(([id,w,h],i)=>{
+    const b=document.createElement('button'); b.className='card'; b.type='button';
+    b.setAttribute('aria-label',c.nome+', foto '+(i+1));
+    b.innerHTML='<img src="thumb/'+id+'.jpg" width="'+w+'" height="'+h+'" loading="lazy" decoding="async" alt="'+c.nome+' — peça '+(i+1)+'">';
+    b.onclick=()=>abrir(k,i); g.appendChild(b);
+  });
+  main.appendChild(s);
+});
+
+let filtro='todas';
+function setFiltro(f){
+  filtro=f;
+  chips.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===f));
+  main.querySelectorAll('section').forEach(s=>s.hidden = !(f==='todas'||s.dataset.cat===f));
+  window.scrollTo({top:0});
+}
+setFiltro('todas');
+
+/* lightbox: navega pelas fotos visíveis */
+const lb=$('#lb'), lbImg=$('img',lb), cap=$('.cap',lb);
+let lista=[], pos=0;
+function abrir(k,i){
+  lista=[]; keys.forEach(kk=>{ if(filtro==='todas'||filtro===kk) CATS[kk].itens.forEach((it,ii)=>lista.push([kk,ii,it[0]])); });
+  pos=lista.findIndex(x=>x[0]===k&&x[1]===i); mostrar(); lb.classList.add('open'); $('.x',lb).focus();
+}
+function mostrar(){
+  const [k,i,id]=lista[pos]; lbImg.src='img/'+id+'.jpg'; lbImg.alt=CATS[k].nome;
+  cap.textContent=CATS[k].nome+'  ·  '+(pos+1)+' de '+lista.length;
+}
+function passo(d){ pos=(pos+d+lista.length)%lista.length; mostrar(); }
+function fechar(){ lb.classList.remove('open'); lbImg.src=''; }
+$('.x',lb).onclick=fechar; $('.p',lb).onclick=()=>passo(-1); $('.n',lb).onclick=()=>passo(1);
+lb.addEventListener('click',e=>{ if(e.target===lb) fechar(); });
+document.addEventListener('keydown',e=>{
+  if(!lb.classList.contains('open')) return;
+  if(e.key==='Escape') fechar(); else if(e.key==='ArrowLeft') passo(-1); else if(e.key==='ArrowRight') passo(1);
+});
+let tx=null;
+lb.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+lb.addEventListener('touchend',e=>{ if(tx===null) return; const d=e.changedTouches[0].clientX-tx; if(Math.abs(d)>50) passo(d<0?1:-1); tx=null; });
+
+/* contato (só aparece se preenchido) */
+(function(){
+  const btns=$('#contato-btns'); let any=false;
+  if(PERFIL.whatsapp){ let n=PERFIL.whatsapp.replace(/\D/g,''); if(n.length<=11) n='55'+n; btns.insertAdjacentHTML('beforeend','<a class="btn" href="https://wa.me/'+n+'">Chamar no WhatsApp</a><span class="fone">'+PERFIL.whatsapp+'</span>'); any=true; }
+  if(PERFIL.dona){ $('#contato-txt').textContent='Gostou de alguma peça? Fale com a '+PERFIL.dona+' para encomendar ou combinar cores e tamanhos.'; }
+  if(PERFIL.cidade){ $('#contato-txt').textContent+=' Atendo em '+PERFIL.cidade+'.'; }
+  if(PERFIL.instagram){ const u=PERFIL.instagram.replace('@',''); const tl=$('#topo-links'); tl.innerHTML='<a href="https://www.instagram.com/'+u+'/">Siga @'+u+' no Instagram</a>'; tl.hidden=false; }
+  if(any) $('#contato').hidden=false;
+})();
+</script>
+</body>
+</html>
